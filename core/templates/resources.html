@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Resources - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+        }
+
+        .page-header {
+            padding: 40px 32px 32px;
+            background: radial-gradient(ellipse at 100% 0%, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, #34d399, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+        }
+
+        .upload-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            height: fit-content;
+            position: sticky;
+            top: 76px;
+        }
+
+        .upload-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #34d399;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        input[type=text],
+        input[type=file],
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            font-family: inherit;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #10b981;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn-upload {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-upload:hover {
+            transform: translateY(-2px);
+        }
+
+        .resources-side h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .resource-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .resource-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateX(4px);
+        }
+
+        .resource-info {
+            flex: 1;
+        }
+
+        .resource-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .resource-meta {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .subject-tag {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .by {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .mine-badge {
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 8px;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .btn-dl {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-dl:hover {
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        .btn-del {
+            background: transparent;
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .btn-del:hover {
+            background: rgba(248, 113, 113, 0.1);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/buddies/" class="btn-glow">Find Buddies</a>
+            <a href="/profile/" class="btn-ghost">Profile</a>
+            <a href="/pomodoro/" class="btn-ghost">Timer</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="page-header">
+        <h1>Study <span>Resources</span></h1>
+        <p>Share and download notes, PDFs, and study material</p>
+    </div>
+    <div class="content">
+        <div class="upload-card">
+            <h3>📤 Upload Resource</h3>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-upload">Upload Resource</button>
+            </form>
+        </div>
+        <div class="resources-side">
+            <h3>All Resources ({{ resources|length }})</h3>
+            {% if resources %}
+            {% for r in resources %}
+            <div class="resource-item">
+                <div class="resource-info">
+                    <h4>{{ r.title }}</h4>
+                    <div class="resource-meta">
+                        <span class="subject-tag">{{ r.subject }}</span>
+                        <span class="by">by {{ r.uploaded_by.username }}</span>
+                        {% if r.uploaded_by == request.user %}<span class="mine-badge">Your upload</span>{% endif %}
+                    </div>
+                    {% if r.description %}<div class="desc">{{ r.description }}</div>{% endif %}
+                </div>
+                <div class="resource-actions">
+                    <a href="{{ r.file.url }}" class="btn-dl" download>↓ Download</a>
+                    {% if r.uploaded_by == request.user %}
+                    <form method="post" action="/resources/delete/{{ r.id }}/" onsubmit="return confirm('Delete?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-del">Delete</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">📭 No resources yet. Be the first to upload!</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>

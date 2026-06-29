@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Study Room - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .page-header {
+            padding: 40px 32px 24px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.12) 0%, transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .create-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(37, 99, 235, 0.15));
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 20px;
+            padding: 28px;
+            margin: 0 32px 0;
+            max-width: 960px;
+            margin: 24px auto;
+        }
+
+        .create-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .duration-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-dur {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dur-25 {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+        }
+
+        .dur-50 {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+        }
+
+        .dur-90 {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: white;
+        }
+
+        .btn-dur:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .join-section {
+            max-width: 960px;
+            margin: 0 auto 32px;
+            padding: 0 32px;
+        }
+
+        .join-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .join-form input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+        }
+
+        .join-form input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .join-form input:focus {
+            border-color: #7c3aed;
+        }
+
+        .btn-join {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .content {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .room-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .room-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .room-code {
+            font-size: 20px;
+            font-weight: 800;
+            color: #a78bfa;
+            letter-spacing: 2px;
+            font-family: monospace;
+        }
+
+        .room-meta {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .room-dur {
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .btn-enter {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-enter:hover {
+            color: white;
+            opacity: 0.9;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .side-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .side-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #a78bfa;
+        }
+
+        .tip {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+            margin-bottom: 10px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border-left: 3px solid #7c3aed;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/" class="btn-ghost">Home</a>
+            <a href="/pomodoro/" class="btn-ghost">Pomodoro</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="page-header">
+        <div>
+            <h1>⏱ <span>Study Room</span></h1>
+            <p>Study together in real-time — share a room code with your buddy</p>
+        </div>
+    </div>
+
+    <div style="max-width:960px;margin:24px auto;padding:0 32px;">
+        <div class="create-card">
+            <h3>🚀 Create a New Study Room</h3>
+            <div class="duration-btns">
+                <form method="post" action="/study-room/create/" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="duration" value="25">
+                    <button type="submit" class="btn-dur dur-25">🍅 25 min Pomodoro</button>
+                </form>
+                <form method="post" action="/study-room/create/" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="duration" value="50">
+                    <button type="submit" class="btn-dur dur-50">📚 50 min Deep Work</button>
+                </form>
+                <form method="post" action="/study-room/create/" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="duration" value="90">
+                    <button type="submit" class="btn-dur dur-90">🔥 90 min Flow</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="join-section">
+        <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.5);margin-bottom:10px;">Or join with a room
+            code:</div>
+        <form class="join-form" method="get" action=""
+            onsubmit="window.location='/study-room/'+document.getElementById('rc').value+'/';return false;">
+            <input type="text" id="rc" placeholder="Enter 6-character room code e.g. ABC123" maxlength="6"
+                style="text-transform:uppercase;">
+            <button type="submit" class="btn-join">Join Room</button>
+        </form>
+    </div>
+
+    <div class="content">
+        <div>
+            <div class="section-label">Active Rooms</div>
+            {% if active_rooms %}
+            {% for room in active_rooms %}
+            <div class="room-card">
+                <div>
+                    <div class="room-code">{{ room.room_code }}</div>
+                    <div class="room-meta">Host: {{ room.host.username }} · {% if room.guest %}{{ room.guest.username }}
+                        joined{% else %}Waiting for partner{% endif %}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="room-dur">{{ room.duration_minutes }} min</span>
+                    <a href="/study-room/{{ room.room_code }}/" class="btn-enter">Enter →</a>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">No active rooms. Create one above!</div>
+            {% endif %}
+        </div>
+        <div class="side-card">
+            <h3>💡 How it works</h3>
+            <div class="tip">1. Create a room and choose duration</div>
+            <div class="tip">2. Share the 6-character code with your study buddy</div>
+            <div class="tip">3. Both study silently — timer runs together</div>
+            <div class="tip">4. Session logged automatically when done</div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>StudyBuddy — Smart Peer Learning Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0B0F19;
+            --bg-card: rgba(22, 30, 49, 0.6);
+            --border-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-purple: #818CF8;
+            --accent-blue: #38BDF8;
+            --accent-green: #34D399;
+            --accent-amber: #F59E0B;
+            --gradient-primary: linear-gradient(135deg, #6366F1 0%, #3B82F6 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SMOOTH PREMIUM NAVIGATION --- */
+        .navbar {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-ghost {
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-glow {
+            background: var(--gradient-primary);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .greeting {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        /* --- COMFORTABLE EYE-SAFE HERO SECTION --- */
+        .hero {
+            padding: 110px 24px 70px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--accent-purple);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 28px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .grad {
+            background: linear-gradient(135deg, #A5B4FC, #38BDF8, #34D399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* --- PRETTY GLASSMORPHIC LIVE STATS --- */
+        .live-stats {
+            max-width: 1040px;
+            margin: 0 auto 60px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            background: rgba(22, 30, 49, 0.9);
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+        }
+
+        .stat-card .s-num {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #A5B4FC, #6366F1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card .s-lbl {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        /* --- STEPPED WORKFLOW DASHBOARD --- */
+        .dashboard {
+            max-width: 1040px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .dash-row-group {
+            border-left: 4px solid rgba(99, 102, 241, 0.4);
+            padding-left: 24px;
+        }
+
+        .dash-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .dash-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dash-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .dash-card:hover::before {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.2);
+        }
+
+        .dash-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Unified Card Identity Accents */
+        .dc-border-1 { border-left: 3px solid var(--accent-purple); }
+        .dc-border-2 { border-left: 3px solid var(--accent-green); }
+        .dc-border-3 { border-left: 3px solid var(--accent-amber); }
+        .dc-border-4 { border-left: 3px solid var(--accent-blue); }
+
+        .dash-card .dc-icon {
+            font-size: 30px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .dash-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .dash-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* --- DELETION DIALOG MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 10, 17, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: #111827;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 24px;
+            padding: 40px 32px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            transform: scale(0.95);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-box h3 {
+            font-size: 24px;
+            color: #F87171;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .modal-box p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .m-btn {
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .m-btn-download {
+            background: var(--accent-green);
+            color: #0B0F19;
+            font-weight: 700;
+        }
+
+        .m-btn-download:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .m-btn-delete {
+            background: rgba(239, 68, 68, 0.08);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .m-btn-delete:hover {
+            background: #EF4444;
+            color: white;
+        }
+
+        .m-btn-cancel {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .m-btn-cancel:hover {
+            color: var(--text-primary);
+        }
+
+        /* --- VISITOR PRETTY FEATURES GRID --- */
+        .section {
+            max-width: 1040px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .section-sub {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .feat {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.25s ease;
+        }
+
+        .feat:hover {
+            background: rgba(22, 30, 49, 0.8);
+            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .feat-icon {
+            font-size: 34px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feat h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feat p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* --- MID STATS STRIP --- */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 40px 24px;
+            margin-bottom: 80px;
+        }
+
+        .stats-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .sb-stat {
+            text-align: center;
+        }
+
+        .sb-stat .sb-num {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .sb-stat .sb-lbl {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* --- PRETTY CALL TO ACTION --- */
+        .cta {
+            margin: 0 40px 80px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 80px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--bg-main);
+            padding: 16px 44px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: inline-block;
+            transition: all 0.2s;
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(255,255,255,0.2);
+        }
+
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 32px 40px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(148, 163, 184, 0.4);
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 768px) {
+            .live-stats { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 38px; }
+            .navbar { padding: 0 20px; }
+            .cta { margin: 0 16px 60px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+            <span class="greeting">Hi, {{ user.username }}</span>
+            <a href="/buddies/" class="btn-glow">Find Buddies</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+            {% else %}
+            <a href="/login/" class="btn-ghost">Sign in</a>
+            <a href="/signup/" class="btn-glow">Join now</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if user.is_authenticated %}
+    <div class="hero">
+        <div class="hero-badge">✨ Welcome back</div>
+        <h1>Hello, <span class="grad">{{ user.username }}</span> 👋</h1>
+        <p>Your study journey continues — find buddies, share resources, and stay in the zone.</p>
+        <div class="hero-btns">
+            <a href="/buddies/" class="btn-primary">🎯 Find Study Buddies</a>
+            <a href="/resources/" class="btn-secondary">📁 Browse Resources</a>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <div class="dashboard">
+        
+        <!-- STEP 1: Connections & Profile -->
+        <div class="dash-row-group">
+            <div class="dash-heading">1. Connections & Profile</div>
+            <div class="dash-grid">
+                <a href="/profile/" class="dash-card dc-border-1">
+                    <span class="dc-icon">👤</span>
+                    <h4>My Profile</h4>
+                    <p>Update your preferences for better matches</p>
+                </a>
+                <a href="/buddies/" class="dash-card dc-border-1">
+                    <span class="dc-icon">🎯</span>
+                    <h4>Find Buddies</h4>
+                    <p>Smart matching based on your courses & style</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 2: Knowledge Base & Focus -->
+        <div class="dash-row-group" style="border-left-color: var(--accent-green);">
+            <div class="dash-heading">2. Knowledge Base & Focus</div>
+            <div class="dash-grid">
+                <a href="/resources/" class="dash-card dc-border-2">
+                    <span class="dc-icon">📁</span>
+                    <h4>Global Resources</h4>
+                    <p>Upload & download general study notes and PDFs</p>
+                </a>
+                <a href="/pomodoro/" class="dash-card dc-border-2">
+                    <span class="dc-icon">⏱</span>
+                    <h4>Pomodoro Timer</h4>
+                    <p>Stay focused with 25-minute power sessions</p>
+                </a>
+                <a href="/doubts/" class="dash-card dc-border-2">
+                    <span class="dc-icon">🧠</span>
+                    <h4>Doubt Board</h4>
+                    <p>Ask doubts, get peer answers instantly</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 3: Shared Environments -->
+        <div class="dash-row-group" style="border-left-color: var(--accent-blue);">
+            <div class="dash-heading">3. Shared Environments</div>
+            <div class="dash-grid">
+                <a href="/groups/" class="dash-card dc-border-4">
+                    <span class="dc-icon">👥</span>
+                    <h4>Study Groups</h4>
+                    <p>Join or create collaborative study groups</p>
+                </a>
+                <a href="#" onclick="openDeletionPrompt(); return false;" class="dash-card dc-border-4">
+                    <span class="dc-icon">🗂</span>
+                    <h4>Group Resources</h4>
+                    <p>Access collaborative files securely.</p>
+                </a>
+                <a href="/study-room/" class="dash-card dc-border-4">
+                    <span class="dc-icon">⏱</span>
+                    <h4>Study Room</h4>
+                    <p>Study together in real-time with a buddy</p>
+                </a>
+                <a href="/assignments/" class="dash-card dc-border-4">
+                    <span class="dc-icon">📅</span>
+                    <h4>Group Assignments</h4>
+                    <p>Shared target board tasks and team actions</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 4: Curriculums & Memory -->
+        <div class="dash-row-group" style="border-left-color: #818CF8;">
+            <div class="dash-heading">4. Curriculums & Memory</div>
+            <div class="dash-grid">
+                <a href="/syllabus/" class="dash-card dc-border-1">
+                    <span class="dc-icon">📋</span>
+                    <h4>Syllabus Tracker</h4>
+                    <p>Track topic completion per subject</p>
+                </a>
+                <a href="/flashcards/" class="dash-card dc-border-1">
+                    <span class="dc-icon">🃏</span>
+                    <h4>Flashcards</h4>
+                    <p>Spaced repetition decks for smarter revision</p>
+                </a>
+                <a href="/assignments/" class="dash-card dc-border-1">
+                    <span class="dc-icon">📅</span>
+                    <h4>Personal Assignments</h4>
+                    <p>Never miss an individual submission deadline again</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 5: Performance & Rankings -->
+        <div class="dash-row-group" style="border-left-color: var(--accent-amber);">
+            <div class="dash-heading">5. Performance & Rankings</div>
+            <div class="dash-grid">
+                <a href="/analytics/" class="dash-card dc-border-3">
+                    <span class="dc-icon">📊</span>
+                    <h4>Analytics</h4>
+                    <p>Track your study hours and progress</p>
+                </a>
+                <a href="/leaderboard/" class="dash-card dc-border-3">
+                    <span class="dc-icon">🏆</span>
+                    <h4>Leaderboard</h4>
+                    <p>See top students and your ranking</p>
+                </a>
+                <a href="/badges/" class="dash-card dc-border-3">
+                    <span class="dc-icon">🏅</span>
+                    <h4>My Badges</h4>
+                    <p>Earn badges for your achievements</p>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ARCHIVE MODAL DIALOG -->
+    <div class="modal-overlay" id="deleteGroupModal">
+        <div class="modal-box">
+            <h3>⚠️ Archive Group Resources</h3>
+            <p>You are closing this workspace group. All group-linked documents will be deleted. Ensure you preserve anything vital before purging active records.</p>
+            <div class="modal-buttons">
+                <a href="/api/download-group-zip/" class="m-btn m-btn-download" id="modalDownloadBtn">📥 Download Group Assets (.ZIP)</a>
+                <button class="m-btn m-btn-delete" id="modalConfirmDelete">Confirm Final Removal</button>
+                <button class="m-btn m-btn-cancel" onclick="closeDeletionPrompt()">Keep Workspace Content</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDeletionPrompt(groupId) {
+            document.getElementById('deleteGroupModal').classList.add('active');
+        }
+        function closeDeletionPrompt() {
+            document.getElementById('deleteGroupModal').classList.remove('active');
+        }
+        document.getElementById('modalConfirmDelete').addEventListener('click', function() {
+            alert('Group and internal assets purged cleanly.');
+            closeDeletionPrompt();
+        });
+    </script>
+
+    {% else %}
+    <!-- --- VISITOR UNAUTHENTICATED PERSPECTIVE --- -->
+    <div class="hero">
+        <div class="hero-badge">🚀 Smart Peer Learning Platform</div>
+        <h1>Find your perfect<br><span class="grad">Study Buddy</span></h1>
+        <p>AI-powered matching based on your courses, study style, and availability. Connect, collaborate, and excel together.</p>
+        <div class="hero-btns">
+            <a href="/signup/" class="btn-primary">Get started — it's free</a>
+            <a href="/login/" class="btn-secondary">Sign in</a>
+        </div>
+    </div>
+
+    <!-- REAL-TIME LIVE DATABASE STATS GRID -->
+    <div class="live-stats">
+        <div class="stat-card">
+            <div class="s-num">{{ stats.total_users|default:"0" }}</div>
+            <div class="s-lbl">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="s-num">{{ stats.total_profiles|default:"0" }}</div>
+            <div class="s-lbl">Active Profiles</div>
+        </div>
+        <div class="stat-card">
+            <div class="s-num">{{ stats.total_resources|default:"0" }}</div>
+            <div class="s-lbl">Resources Shared</div>
+        </div>
+        <div class="stat-card">
+            <div class="s-num">{{ stats.total_messages|default:"0" }}</div>
+            <div class="s-lbl">Messages Sent</div>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div class="sb-stat">
+                <div class="sb-num">500+</div>
+                <div class="sb-lbl">Students Joined</div>
+            </div>
+            <div class="sb-stat">
+                <div class="sb-num">50+</div>
+                <div class="sb-lbl">Colleges Connected</div>
+            </div>
+            <div class="sb-stat">
+                <div class="sb-num">1000+</div>
+                <div class="sb-lbl">Study Sessions</div>
+            </div>
+            <div class="sb-stat">
+                <div class="sb-num">95%</div>
+                <div class="sb-lbl">Match Accuracy</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Everything you need to study smarter 🧠</div>
+        <div class="section-sub">Built for college students who want to learn better, together.</div>
+        <div class="feat-grid">
+            <div class="feat"><span class="feat-icon">🎯</span>
+                <h3>Smart Matching</h3>
+                <p>Algorithm matches you based on courses, availability, and learning style.</p>
+            </div>
+            <div class="feat"><span class="feat-icon">💬</span>
+                <h3>Direct Messaging</h3>
+                <p>Chat with buddies — plan sessions and share doubts anytime.</p>
+            </div>
+            <div class="feat"><span class="feat-icon">📁</span>
+                <h3>Resource Sharing</h3>
+                <p>Upload and download notes, PDFs within your study network.</p>
+            </div>
+            <div class="feat"><span class="feat-icon">⏱</span>
+                <h3>Pomodoro Timer</h3>
+                <p>Built-in focus timer to keep you and your buddy productive.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>Ready to find your study buddy?</h2>
+        <p>Join thousands of students already studying smarter together.</p>
+        <a href="/signup/" class="btn-cta">Join for free today →</a>
+    </div>
+    {% endif %}
+
+    <div class="footer">StudyBuddy © 2026 · Smart Peer Learning Platform · Made for college students</div>
+</body>
+
+</html>

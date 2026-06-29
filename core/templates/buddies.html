@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Find Buddies - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .page-header {
+            padding: 40px 32px 32px;
+            background: radial-gradient(ellipse at 0% 0%, rgba(124, 58, 237, 0.12) 0%, transparent 60%);
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 6px;
+        }
+
+        .search-bar {
+            padding: 16px 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .search-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-inner input,
+        .search-inner select {
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+        }
+
+        .search-inner input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .search-inner input:focus,
+        .search-inner select:focus {
+            border-color: #7c3aed;
+        }
+
+        .search-inner input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-inner input[type="number"] {
+            width: 120px;
+        }
+
+        .search-inner select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .btn-search {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-search:hover {
+            opacity: 0.9;
+        }
+
+        .btn-clear {
+            padding: 10px 18px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-clear:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .content {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .buddy-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s;
+        }
+
+        .buddy-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .buddy-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .buddy-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .buddy-college {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 3px;
+        }
+
+        .bio-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 14px;
+            padding: 10px 14px;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 10px;
+            border-left: 3px solid #7c3aed;
+            font-style: italic;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .tag-sem {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .tag-time {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .field-val {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .score {
+            font-size: 13px;
+            font-weight: 700;
+            color: #a78bfa;
+            background: rgba(124, 58, 237, 0.15);
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .btn-msg {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-msg:hover {
+            transform: translateY(-1px);
+            color: white;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 80px 32px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+        }
+
+        .empty .e-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/profile/" class="btn-ghost">Profile</a>
+            <a href="/resources/" class="btn-ghost">Resources</a>
+            <a href="/pomodoro/" class="btn-ghost">Timer</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Find <span>Study Buddies</span></h1>
+        <p>Matched by courses, study time, and availability — sorted by compatibility</p>
+    </div>
+
+    <div class="search-bar">
+        <form method="get" class="search-inner">
+            <input type="text" name="course" value="{{ request.GET.course }}"
+                placeholder="🔍 Search by course e.g. Python">
+            <input type="number" name="semester" value="{{ request.GET.semester }}" placeholder="Semester" min="1"
+                max="8">
+            <select name="study_time">
+                <option value="">⏰ Any Time</option>
+                <option value="morning" {% if request.GET.study_time == "morning" %}selected{% endif %}>🌅 Morning
+                </option>
+                <option value="night" {% if request.GET.study_time == "night" %}selected{% endif %}>🌙 Night</option>
+                <option value="anytime" {% if request.GET.study_time == "anytime" %}selected{% endif %}>✨ Anytime</option>
+            </select>
+            <button type="submit" class="btn-search">Search</button>
+            <a href="/buddies/" class="btn-clear">Clear</a>
+        </form>
+    </div>
+
+    <div class="content">
+        <div class="results-count">{{ matches|length }} buddy{% if matches|length != 1 %}s{% endif %} found</div>
+
+        {% if matches %}
+        <div class="grid">
+            {% for match in matches %}
+            <div class="buddy-card">
+                <div>
+                    <div class="buddy-top">
+                        <div class="avatar">
+                            {% if match.profile.profile_pic %}
+                            <img src="{{ match.profile.profile_pic.url }}" alt="pic">
+                            {% else %}
+                            {{ match.profile.user.username|first|upper }}
+                            {% endif %}
+                        </div>
+                        <div>
+                            <div class="buddy-name">{{ match.profile.user.username }}</div>
+                            <div class="buddy-college">{{ match.profile.college }}</div>
+                        </div>
+                    </div>
+
+                    {% if match.profile.bio %}
+                    <div class="bio-text">"{{ match.profile.bio }}"</div>
+                    {% endif %}
+
+                    <div class="tags">
+                        <span class="tag tag-sem">Sem {{ match.profile.semester }}</span>
+                        <span class="tag tag-time">{{ match.profile.study_time }}</span>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-label">Courses</div>
+                        <div class="field-val">{{ match.profile.courses }}</div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-label">Strengths</div>
+                        <div class="field-val">{{ match.profile.strengths }}</div>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-label">Available</div>
+                        <div class="field-val">{{ match.profile.availability }}</div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <span class="score">⚡ {{ match.score }} pts match</span>
+                    <a href="/chat/{{ match.profile.user.id }}/" class="btn-msg">Message →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <span class="e-icon">🔍</span>
+            <h3>No buddies found</h3>
+            <p>Try different filters or complete your profile for better matches!</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

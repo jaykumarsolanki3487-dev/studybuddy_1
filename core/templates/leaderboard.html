@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Leaderboard - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .hero {
+            padding: 48px 32px 32px;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 24px;
+        }
+
+        .my-rank-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(37, 99, 235, 0.15));
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .my-rank-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .rank-num {
+            font-size: 28px;
+            font-weight: 800;
+            color: #a78bfa;
+        }
+
+        .rank-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .my-rank-right {
+            text-align: right;
+        }
+
+        .my-hours {
+            font-size: 24px;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+
+        .my-hours-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .lb-table {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .lb-header {
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 120px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lb-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 120px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s;
+            align-items: center;
+        }
+
+        .lb-row:last-child {
+            border-bottom: none;
+        }
+
+        .lb-row:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .lb-row.top1 {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: rgba(245, 158, 11, 0.15);
+        }
+
+        .lb-row.top2 {
+            background: rgba(148, 163, 184, 0.06);
+        }
+
+        .lb-row.top3 {
+            background: rgba(180, 83, 9, 0.08);
+        }
+
+        .rank-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .r1 {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        .r2 {
+            background: rgba(148, 163, 184, 0.15);
+            color: #94a3b8;
+        }
+
+        .r3 {
+            background: rgba(180, 83, 9, 0.2);
+            color: #d97706;
+        }
+
+        .rn {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .user-college {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 2px;
+        }
+
+        .hours-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .sessions-val {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .side-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: sticky;
+            top: 76px;
+        }
+
+        .side-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .streak-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .streak-item:last-child {
+            border-bottom: none;
+        }
+
+        .streak-user {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .streak-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .empty-lb {
+            text-align: center;
+            padding: 60px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/analytics/" class="btn-ghost">📊 Analytics</a>
+            <a href="/" class="btn-ghost">Home</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>🏆 <span>Leaderboard</span></h1>
+        <p>Top students ranked by total study hours</p>
+    </div>
+
+    <div class="content">
+        <div>
+            {% if my_rank %}
+            <div class="my-rank-card">
+                <div class="my-rank-left">
+                    <div class="rank-num">#{{ my_rank }}</div>
+                    <div>
+                        <div style="font-size:15px;font-weight:700;">Your Rank</div>
+                        <div class="rank-label">Keep studying to climb up! 🚀</div>
+                    </div>
+                </div>
+                {% if my_stats %}
+                <div class="my-rank-right">
+                    <div class="my-hours">{{ my_stats.total_hours }}h</div>
+                    <div class="my-hours-label">Total Study Time</div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="lb-table">
+                <div class="lb-header">
+                    <div>Rank</div>
+                    <div>Student</div>
+                    <div>Hours</div>
+                    <div>Sessions</div>
+                </div>
+                {% if leaderboard %}
+                {% for entry in leaderboard %}
+                <div
+                    class="lb-row {% if entry.rank == 1 %}top1{% elif entry.rank == 2 %}top2{% elif entry.rank == 3 %}top3{% endif %}">
+                    <div>
+                        <div
+                            class="rank-badge {% if entry.rank == 1 %}r1{% elif entry.rank == 2 %}r2{% elif entry.rank == 3 %}r3{% else %}rn{% endif %}">
+                            {% if entry.rank == 1 %}🥇{% elif entry.rank == 2 %}🥈{% elif entry.rank == 3 %}🥉{% else
+                            %}{{ entry.rank }}{% endif %}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="user-name">{{ entry.user.username }}</div>
+                        <div class="user-college">{{ entry.college }}</div>
+                    </div>
+                    <div class="hours-val">{{ entry.total_hours }}h</div>
+                    <div class="sessions-val">{{ entry.total_sessions }} sessions</div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="empty-lb">No study sessions recorded yet. Start the Pomodoro timer! 🍅</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <div class="side-card">
+                <h3>🔥 Top Streaks</h3>
+                {% if top_streaks %}
+                {% for s in top_streaks %}
+                <div class="streak-item">
+                    <div class="streak-user">{{ s.user.username }}</div>
+                    <div class="streak-val">{{ s.current_streak }} days 🔥</div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p style="font-size:13px;color:rgba(255,255,255,0.4);">No streaks yet — login daily!</p>
+                {% endif %}
+            </div>
+
+            <div class="side-card">
+                <h3>📊 How to Rank Up</h3>
+                <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">
+                    Complete Pomodoro sessions to earn study hours. The more you study, the higher you rank!
+                    <br><br>
+                    Login daily to maintain your streak 🔥
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

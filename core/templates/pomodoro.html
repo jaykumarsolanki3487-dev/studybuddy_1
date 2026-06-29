@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Pomodoro Timer - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+        }
+
+        .page {
+            max-width: 560px;
+            margin: 48px auto;
+            padding: 0 24px 60px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .mode-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+        }
+
+        .mode-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 28px;
+        }
+
+        .timer-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 6px solid;
+            border-image: linear-gradient(135deg, #7c3aed, #2563eb) 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.2);
+            position: relative;
+        }
+
+        .timer-circle::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            z-index: -1;
+        }
+
+        .timer-circle::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #0f0f1a;
+            z-index: -1;
+        }
+
+        .timer-text {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .session-info {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 28px;
+        }
+
+        .session-info span {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            padding: 13px 40px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 13px 32px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .tip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .tip h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+        }
+
+        .tip p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/buddies/" class="btn-glow">Find Buddies</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="page">
+        <div class="card">
+            <div class="mode-tabs">
+                <button class="mode-btn active" onclick="setMode(25,'Study Session 📚',this)">Study — 25 min</button>
+                <button class="mode-btn" onclick="setMode(5,'Short Break ☕',this)">Break — 5 min</button>
+                <button class="mode-btn" onclick="setMode(15,'Long Break 🛌',this)">Long Break — 15 min</button>
+            </div>
+            <div class="mode-label" id="mode-label">Study Session 📚</div>
+            <div class="timer-circle">
+                <div class="timer-text" id="timer">25:00</div>
+            </div>
+            <div class="session-info">Sessions completed: <span id="sessions">0</span></div>
+            <div class="btn-row">
+                <button class="btn-start" onclick="startStop()" id="start-btn">▶ Start</button>
+                <button class="btn-reset" onclick="resetTimer()">↺ Reset</button>
+            </div>
+        </div>
+        <div class="tips">
+            <div class="tip">
+                <h4>📚 25 min Focus</h4>
+                <p>Work without distractions</p>
+            </div>
+            <div class="tip">
+                <h4>☕ 5 min Break</h4>
+                <p>Rest your eyes and stretch</p>
+            </div>
+            <div class="tip">
+                <h4>🍅 4 Sessions</h4>
+                <p>Then take a long break</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        let timeLeft = 25 * 60, totalTime = 25 * 60, isRunning = false, timer = null, sessions = 0;
+        function updateDisplay() { let m = Math.floor(timeLeft / 60), s = timeLeft % 60; document.getElementById('timer').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+        function startStop() { if (isRunning) { clearInterval(timer); isRunning = false; document.getElementById('start-btn').textContent = '▶ Start'; } else { isRunning = true; document.getElementById('start-btn').textContent = '⏸ Pause'; timer = setInterval(() => { timeLeft--; updateDisplay(); if (timeLeft <= 0) { clearInterval(timer); isRunning = false; sessions++; document.getElementById('sessions').textContent = sessions; document.getElementById('start-btn').textContent = '▶ Start'; alert('Session complete! Take a break 🎉'); } }, 1000); } }
+        function resetTimer() { clearInterval(timer); isRunning = false; timeLeft = totalTime; updateDisplay(); document.getElementById('start-btn').textContent = '▶ Start'; }
+        function setMode(min, label, btn) { clearInterval(timer); isRunning = false; totalTime = min * 60; timeLeft = totalTime; updateDisplay(); document.getElementById('mode-label').textContent = label; document.getElementById('start-btn').textContent = '▶ Start'; document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    </script>
+</body>
+
+</html>

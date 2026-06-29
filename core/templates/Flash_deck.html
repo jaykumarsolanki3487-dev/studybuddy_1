@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{ deck.title }} - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .deck-header {
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(37, 99, 235, 0.1));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .deck-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .deck-meta {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .badge-purple {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-study {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .btn-study:hover {
+            color: white;
+            opacity: 0.9;
+        }
+
+        .btn-del {
+            background: transparent;
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        .cards-list h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .fc-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .fc-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .fc-q {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .fc-a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.55);
+            border-left: 3px solid #7c3aed;
+            padding-left: 10px;
+            margin-top: 6px;
+        }
+
+        .diff-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        .easy {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .hard {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .btn-del-card {
+            background: transparent;
+            color: rgba(248, 113, 113, 0.6);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .btn-del-card:hover {
+            color: #f87171;
+        }
+
+        .add-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            position: sticky;
+            top: 76px;
+            height: fit-content;
+        }
+
+        .add-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #34d399;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #7c3aed;
+        }
+
+        .form-group select {
+            background: #1a1a2e;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/flashcards/" class="btn-ghost">← Flashcards</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="deck-header">
+        <div>
+            <h1>🃏 {{ deck.title }}</h1>
+            <div class="deck-meta">
+                <span class="badge badge-purple">{{ deck.subject }}</span>
+                <span class="badge badge-green">{{ deck.card_count }} cards</span>
+                {% if deck.is_public %}<span class="badge"
+                    style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.25);">🌐
+                    Public</span>{% endif %}
+            </div>
+        </div>
+        <div class="header-btns">
+            {% if deck.card_count > 0 %}
+            <a href="/flashcards/{{ deck.id }}/study/" class="btn-study">▶ Study Now</a>
+            {% endif %}
+            {% if deck.owner == request.user %}
+            <form method="post" action="/flashcards/{{ deck.id }}/delete/"
+                onsubmit="return confirm('Delete this deck?')">
+                {% csrf_token %}
+                <button type="submit" class="btn-del">🗑 Delete</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    <div class="content">
+        <div class="cards-list">
+            <h3>Cards ({{ cards|length }})</h3>
+            {% if cards %}
+            {% for card in cards %}
+            <div class="fc-item">
+                <div style="flex:1;">
+                    <div class="fc-q">Q: {{ card.question }}</div>
+                    <div class="fc-a">A: {{ card.answer }}</div>
+                    <div style="margin-top:8px;"><span class="diff-tag {{ card.difficulty }}">{{ card.difficulty
+                            }}</span></div>
+                </div>
+                {% if deck.owner == request.user %}
+                <form method="post" action="/flashcards/card/{{ card.id }}/delete/">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-del-card" title="Delete card">🗑</button>
+                </form>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">No cards yet. Add your first card →</div>
+            {% endif %}
+        </div>
+        {% if deck.owner == request.user %}
+        <div class="add-card">
+            <h3>+ Add Card</h3>
+            <form method="post" action="/flashcards/{{ deck.id }}/add/">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Question</label>
+                    <textarea name="question" rows="3" placeholder="Enter your question..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Answer</label>
+                    <textarea name="answer" rows="3" placeholder="Enter the answer..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Difficulty</label>
+                    <select name="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-add">Add Card</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

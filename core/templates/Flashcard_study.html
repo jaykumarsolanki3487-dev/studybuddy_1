@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Study — {{ deck.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .study-area {
+            max-width: 680px;
+            margin: 48px auto;
+            padding: 0 32px;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            height: 6px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed, #2563eb);
+            border-radius: 8px;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .card-scene {
+            perspective: 1000px;
+            height: 320px;
+            margin-bottom: 32px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(37, 99, 235, 0.15));
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.15));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            transform: rotateY(180deg);
+        }
+
+        .card-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .card-text {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .card-hint {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 20px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .btn-action {
+            padding: 12px 28px;
+            border-radius: 14px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-hard {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-easy {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-flip {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border: none;
+        }
+
+        .complete-screen {
+            text-align: center;
+            padding: 60px 32px;
+            display: none;
+        }
+
+        .complete-screen.show {
+            display: block;
+        }
+
+        .complete-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .complete-screen h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .complete-screen p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 28px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 400px;
+            margin: 0 auto 28px;
+        }
+
+        .score-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .score-num {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .score-lbl {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 14px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 12px;
+        }
+
+        .btn-back-link {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .diff-indicator {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/flashcards/{{ deck.id }}/" class="btn-ghost">← Back to Deck</a>
+        </div>
+    </nav>
+    <div class="study-area" id="studyArea">
+        <div class="progress-text" id="progressText">Card 1 of {{ cards|length }}</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="card-scene" onclick="flipCard()">
+            <div class="card-inner" id="cardInner">
+                <div class="card-face card-front">
+                    <div class="card-label">Question</div>
+                    <div class="card-text" id="questionText"></div>
+                    <div class="card-hint">Click to reveal answer</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-label">Answer</div>
+                    <div class="card-text" id="answerText"></div>
+                    <div id="diffBadge" class="diff-indicator"></div>
+                </div>
+            </div>
+        </div>
+        <div class="action-btns" id="actionBtns" style="display:none;">
+            <button class="btn-action btn-hard" onclick="rate('hard')">😓 Hard</button>
+            <button class="btn-action btn-medium" onclick="rate('medium')">😐 OK</button>
+            <button class="btn-action btn-easy" onclick="rate('easy')">😊 Easy</button>
+        </div>
+        <div class="nav-btns">
+            <button class="btn-nav" onclick="prevCard()">← Prev</button>
+            <button class="btn-nav btn-flip" onclick="flipCard()">🔄 Flip</button>
+            <button class="btn-nav" onclick="nextCard()">Next →</button>
+        </div>
+    </div>
+    <div class="complete-screen" id="completeScreen">
+        <div class="complete-icon">🎉</div>
+        <h2>Deck Complete!</h2>
+        <p>Great job studying {{ deck.title }}</p>
+        <div class="score-grid">
+            <div class="score-item">
+                <div class="score-num" style="color:#34d399;" id="easyCount">0</div>
+                <div class="score-lbl">Easy</div>
+            </div>
+            <div class="score-item">
+                <div class="score-num" style="color:#fbbf24;" id="medCount">0</div>
+                <div class="score-lbl">OK</div>
+            </div>
+            <div class="score-item">
+                <div class="score-num" style="color:#f87171;" id="hardCount">0</div>
+                <div class="score-lbl">Hard</div>
+            </div>
+        </div>
+        <button class="btn-restart" onclick="restart()">🔄 Study Again</button>
+        <a href="/flashcards/{{ deck.id }}/" class="btn-back-link">Back to Deck</a>
+    </div>
+    <script>
+        const cards = {{ cards_json| safe }};
+        let current = 0, flipped = false;
+        let scores = { easy: 0, medium: 0, hard: 0 };
+
+        function showCard(idx) {
+            const card = cards[idx];
+            document.getElementById('questionText').textContent = card.question;
+            document.getElementById('answerText').textContent = card.answer;
+            const diff = card.difficulty;
+            const badge = document.getElementById('diffBadge');
+            badge.textContent = diff.charAt(0).toUpperCase() + diff.slice(1);
+            badge.style.cssText = diff === 'easy' ? 'background:rgba(16,185,129,0.15);color:#34d399;' : diff === 'hard' ? 'background:rgba(239,68,68,0.15);color:#f87171;' : 'background:rgba(245,158,11,0.15);color:#fbbf24;';
+            document.getElementById('progressText').textContent = `Card ${idx + 1} of ${cards.length}`;
+            document.getElementById('progressFill').style.width = `${((idx + 1) / cards.length) * 100}%`;
+            document.getElementById('cardInner').classList.remove('flipped');
+            document.getElementById('actionBtns').style.display = 'none';
+            flipped = false;
+        }
+
+        function flipCard() {
+            document.getElementById('cardInner').classList.toggle('flipped');
+            flipped = !flipped;
+            document.getElementById('actionBtns').style.display = flipped ? 'flex' : 'none';
+        }
+
+        function rate(level) {
+            scores[level]++;
+            nextCard();
+        }
+
+        function nextCard() {
+            if (current < cards.length - 1) { current++; showCard(current); }
+            else { showComplete(); }
+        }
+
+        function prevCard() {
+            if (current > 0) { current--; showCard(current); }
+        }
+
+        function showComplete() {
+            document.getElementById('studyArea').style.display = 'none';
+            document.getElementById('completeScreen').classList.add('show');
+            document.getElementById('easyCount').textContent = scores.easy;
+            document.getElementById('medCount').textContent = scores.medium;
+            document.getElementById('hardCount').textContent = scores.hard;
+        }
+
+        function restart() {
+            current = 0; scores = { easy: 0, medium: 0, hard: 0 };
+            document.getElementById('studyArea').style.display = 'block';
+            document.getElementById('completeScreen').classList.remove('show');
+            showCard(0);
+        }
+
+        showCard(0);
+    </script>
+</body>
+
+</html>

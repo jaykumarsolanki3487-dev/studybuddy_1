@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{ doubt.title }} - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .content {
+            max-width: 860px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .doubt-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .doubt-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .doubt-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+
+        .badge-subject {
+            background: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .badge-solved {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .badge-open {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .doubt-body {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+        }
+
+        .doubt-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .btn-upvote {
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-solve {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .upvote-count {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .answers-section {
+            margin-bottom: 24px;
+        }
+
+        .answers-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .answer-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+        }
+
+        .answer-card.best {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .answer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .answer-author {
+            font-size: 13px;
+            font-weight: 600;
+            color: #a78bfa;
+        }
+
+        .answer-time {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .best-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 3px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .answer-content {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+            white-space: pre-wrap;
+            margin-bottom: 14px;
+        }
+
+        .answer-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-upvote-sm {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-upvote-sm:hover {
+            color: #a78bfa;
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-best {
+            background: rgba(16, 185, 129, 0.1);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .answer-form {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .answer-form h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #60a5fa;
+        }
+
+        .answer-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        .answer-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .answer-form textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 11px 28px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 32px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/doubts/" class="btn-ghost">← Doubt Board</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="content">
+        <a href="/doubts/" class="back-link">← Back to Doubt Board</a>
+        <div class="doubt-card">
+            <div class="doubt-title">{{ doubt.title }}</div>
+            <div class="doubt-meta">
+                <span class="badge badge-subject">{{ doubt.subject }}</span>
+                {% if doubt.is_solved %}<span class="badge badge-solved">✅ Solved</span>{% else %}<span
+                    class="badge badge-open">⏳ Open</span>{% endif %}
+                <span class="badge" style="background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);">by {{
+                    doubt.author.username }}</span>
+            </div>
+            <div class="doubt-body">{{ doubt.body }}</div>
+            <div class="doubt-actions">
+                <a href="/doubts/{{ doubt.id }}/upvote/" class="btn-upvote">👍 Upvote</a>
+                <span class="upvote-count">{{ doubt.upvote_count }} upvotes</span>
+                {% if doubt.author == request.user and not doubt.is_solved %}
+                <a href="/doubts/{{ doubt.id }}/solve/" class="btn-solve">✅ Mark Solved</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="answers-section">
+            <div class="answers-title">💬 {{ answers|length }} Answer{% if answers|length != 1 %}s{% endif %}</div>
+            {% if answers %}
+            {% for answer in answers %}
+            <div class="answer-card {% if answer.is_best %}best{% endif %}">
+                <div class="answer-header">
+                    <div>
+                        <span class="answer-author">{{ answer.author.username }}</span>
+                        <span class="answer-time" style="margin-left:8px;">{{ answer.created_at|date:"d M, H:i"
+                            }}</span>
+                    </div>
+                    {% if answer.is_best %}<span class="best-badge">⭐ Best Answer</span>{% endif %}
+                </div>
+                <div class="answer-content">{{ answer.content }}</div>
+                <div class="answer-actions">
+                    <a href="/answers/{{ answer.id }}/upvote/" class="btn-upvote-sm">👍 {{ answer.upvote_count }}</a>
+                    {% if doubt.author == request.user and not answer.is_best %}
+                    <a href="/answers/{{ answer.id }}/best/" class="btn-best">⭐ Mark Best</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">No answers yet. Be the first to help! 🧠</div>
+            {% endif %}
+        </div>
+
+        {% if not doubt.is_solved %}
+        <div class="answer-form">
+            <h3>✍️ Your Answer</h3>
+            <form method="post" action="/doubts/{{ doubt.id }}/answer/">
+                {% csrf_token %}
+                <textarea name="content" rows="5" placeholder="Write a clear, helpful answer..." required></textarea>
+                <button type="submit" class="btn-submit">Post Answer →</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

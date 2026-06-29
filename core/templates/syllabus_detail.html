@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{ syllabus.subject }} - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .syl-header {
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .syl-header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            max-width: 500px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #059669, #34d399);
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-pct {
+            font-size: 28px;
+            font-weight: 800;
+            color: #34d399;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-del {
+            background: transparent;
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .content {
+            max-width: 860px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 24px;
+        }
+
+        .topics-list h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .topic-item.done {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .topic-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .topic-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .topic-check.checked {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        .topic-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .topic-name.done {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-del-topic {
+            background: transparent;
+            border: none;
+            color: rgba(248, 113, 113, 0.4);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .btn-del-topic:hover {
+            color: #f87171;
+        }
+
+        .add-topic-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            position: sticky;
+            top: 76px;
+            height: fit-content;
+        }
+
+        .add-topic-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #34d399;
+        }
+
+        .add-topic-card input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .add-topic-card input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .add-topic-card input:focus {
+            border-color: #10b981;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/syllabus/" class="btn-ghost">← Syllabus</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="syl-header">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+            <div>
+                <a href="/syllabus/" style="font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;">←
+                    Syllabus</a>
+                <h1 style="margin-top:8px;">📋 {{ syllabus.subject }}</h1>
+                <div style="display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap;">
+                    <div class="progress-pct">{{ syllabus.completion_percent }}%</div>
+                    <div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:{{ syllabus.completion_percent }}%"></div>
+                        </div>
+                        <div class="progress-text">{{ topics.count }} topics</div>
+                    </div>
+                </div>
+            </div>
+            <form method="post" action="/syllabus/{{ syllabus.id }}/delete/"
+                onsubmit="return confirm('Delete this syllabus?')">
+                {% csrf_token %}
+                <button type="submit" class="btn-del">🗑 Delete</button>
+            </form>
+        </div>
+    </div>
+    <div class="content">
+        <div class="topics-list">
+            <h3>Topics</h3>
+            {% for topic in topics %}
+            <div class="topic-item {% if topic.is_done %}done{% endif %}">
+                <a href="/syllabus/topic/{{ topic.id }}/toggle/"
+                    class="topic-check {% if topic.is_done %}checked{% endif %}">
+                    {% if topic.is_done %}✓{% endif %}
+                </a>
+                <span class="topic-name {% if topic.is_done %}done{% endif %}">{{ topic.name }}</span>
+                <form method="post" action="/syllabus/topic/{{ topic.id }}/delete/" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-del-topic" title="Delete">✕</button>
+                </form>
+            </div>
+            {% empty %}
+            <div style="text-align:center;padding:32px;color:rgba(255,255,255,0.35);font-size:14px;">No topics yet. Add
+                your first topic →</div>
+            {% endfor %}
+        </div>
+        <div class="add-topic-card">
+            <h3>+ Add Topic</h3>
+            <form method="post" action="/syllabus/{{ syllabus.id }}/add-topic/">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Topic name..." required>
+                <button type="submit" class="btn-add">Add Topic</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

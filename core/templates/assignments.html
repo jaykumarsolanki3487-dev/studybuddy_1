@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Assignments - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .page-header {
+            padding: 40px 32px 24px;
+            background: radial-gradient(ellipse at 80% 0%, rgba(239, 68, 68, 0.1) 0%, transparent 60%);
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(135deg, #f87171, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .content {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .assignment-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.2s;
+        }
+
+        .assignment-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .assignment-item.urgent {
+            border-left: 3px solid #f87171;
+        }
+
+        .assignment-item.done-item {
+            opacity: 0.5;
+        }
+
+        .a-info {
+            flex: 1;
+        }
+
+        .a-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .a-title.done {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .a-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .badge-sub {
+            background: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .deadline-tag {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .deadline-tag.urgent-text {
+            color: #f87171;
+            font-weight: 600;
+        }
+
+        .a-notes {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .a-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-done {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-del {
+            background: transparent;
+            color: rgba(248, 113, 113, 0.6);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-del:hover {
+            color: #f87171;
+        }
+
+        .add-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            position: sticky;
+            top: 76px;
+            height: fit-content;
+        }
+
+        .add-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #f59e0b;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #f59e0b;
+        }
+
+        .form-group input[type=datetime-local] {
+            color-scheme: dark;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 32px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/" class="btn-ghost">Home</a>
+            <a href="/syllabus/" class="btn-ghost">Syllabus</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+    <div class="page-header">
+        <h1>📅 <span>Assignments</span></h1>
+        <p>Track deadlines and never miss a submission</p>
+    </div>
+    <div class="content">
+        <div>
+            <div class="section-label">Pending ({{ pending|length }})</div>
+            {% if pending %}
+            {% for a in pending %}
+            <div class="assignment-item {% if a.is_done %}done-item{% endif %}">
+                <div class="a-info">
+                    <div class="a-title {% if a.is_done %}done{% endif %}">{{ a.title }}</div>
+                    <div class="a-meta">
+                        <span class="badge badge-sub">{{ a.subject }}</span>
+                        <span class="deadline-tag">📅 {{ a.deadline|date:"d M Y, H:i" }}</span>
+                    </div>
+                    {% if a.notes %}<div class="a-notes">{{ a.notes }}</div>{% endif %}
+                </div>
+                <div class="a-actions">
+                    <a href="/assignments/{{ a.id }}/done/" class="btn-done">✅ Done</a>
+                    <form method="post" action="/assignments/{{ a.id }}/delete/" onsubmit="return confirm('Delete?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-del">🗑</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty">🎉 No pending assignments!</div>
+            {% endif %}
+
+            {% if done %}
+            <div class="section-label" style="margin-top:28px;">Recently Done</div>
+            {% for a in done %}
+            <div class="assignment-item done-item">
+                <div class="a-info">
+                    <div class="a-title done">{{ a.title }}</div>
+                    <div class="a-meta">
+                        <span class="badge badge-sub">{{ a.subject }}</span>
+                        <span class="deadline-tag">✅ Completed</span>
+                    </div>
+                </div>
+                <form method="post" action="/assignments/{{ a.id }}/delete/" onsubmit="return confirm('Delete?')">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-del">🗑</button>
+                </form>
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <div class="add-card">
+            <h3>+ Add Assignment</h3>
+            <form method="post" action="/assignments/add/">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" placeholder="e.g. Python Project Submission" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" name="subject" placeholder="e.g. Python, DBMS" required>
+                </div>
+                <div class="form-group">
+                    <label>Deadline</label>
+                    <input type="datetime-local" name="deadline" required>
+                </div>
+                <div class="form-group">
+                    <label>Notes (optional)</label>
+                    <textarea name="notes" rows="2" placeholder="Any extra notes..."></textarea>
+                </div>
+                <button type="submit" class="btn-add">Add Assignment</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Search - StudyBuddy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 32px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-right a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 7px 18px;
+            border-radius: 24px;
+            margin-left: 8px;
+        }
+
+        .btn-ghost {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: transparent;
+        }
+
+        .search-hero {
+            padding: 48px 32px 32px;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+        }
+
+        .search-hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .search-hero h1 span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            font-size: 16px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .search-box input:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        .btn-search {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .content {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 32px 60px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .section-icon {
+            font-size: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-count {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px;
+            text-decoration: none;
+            color: white;
+            display: block;
+            transition: all 0.2s;
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-2px);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .rc-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .rc-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .rc-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 10px;
+            margin-top: 8px;
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .empty-search {
+            text-align: center;
+            padding: 80px 32px;
+        }
+
+        .empty-search .e-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty-search h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-search p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 32px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">StudyBuddy</a>
+        <div class="nav-right">
+            <a href="/" class="btn-ghost">Home</a>
+            <a href="/logout/" class="btn-ghost">Sign out</a>
+        </div>
+    </nav>
+
+    <div class="search-hero">
+        <h1>Search <span>Everything</span></h1>
+        <form method="get" class="search-box">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search buddies, resources, groups..."
+                autofocus>
+            <button type="submit" class="btn-search">🔍 Search</button>
+        </form>
+    </div>
+
+    <div class="content">
+        {% if not query %}
+        <div class="empty-search">
+            <span class="e-icon">🔍</span>
+            <h2>What are you looking for?</h2>
+            <p>Search for study buddies, resources, or groups above!</p>
+        </div>
+        {% else %}
+
+        <!-- Buddies -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-icon">🎯</span>
+                <span class="section-title">Study Buddies</span>
+                <span class="section-count">{{ results.buddies|length }} found</span>
+            </div>
+            {% if results.buddies %}
+            <div class="result-grid">
+                {% for profile in results.buddies %}
+                <a href="/chat/{{ profile.user.id }}/" class="result-card">
+                    <div class="rc-title">👤 {{ profile.user.username }}</div>
+                    <div class="rc-sub">{{ profile.college }}</div>
+                    <div class="rc-sub">Sem {{ profile.semester }}</div>
+                    <span class="rc-tag">{{ profile.courses|truncatechars:30 }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-results">No buddies found for "{{ query }}"</div>
+            {% endif %}
+        </div>
+
+        <!-- Resources -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-icon">📁</span>
+                <span class="section-title">Resources</span>
+                <span class="section-count">{{ results.resources|length }} found</span>
+            </div>
+            {% if results.resources %}
+            <div class="result-grid">
+                {% for r in results.resources %}
+                <a href="{{ r.file.url }}" class="result-card" download>
+                    <div class="rc-title">📄 {{ r.title }}</div>
+                    <div class="rc-sub">by {{ r.uploaded_by.username }}</div>
+                    <span class="rc-tag">{{ r.subject }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-results">No resources found for "{{ query }}"</div>
+            {% endif %}
+        </div>
+
+        <!-- Groups -->
+        <div class="section">
+            <div class="section-header">
+                <span class="section-icon">👥</span>
+                <span class="section-title">Study Groups</span>
+                <span class="section-count">{{ results.groups|length }} found</span>
+            </div>
+            {% if results.groups %}
+            <div class="result-grid">
+                {% for group in results.groups %}
+                <a href="/groups/{{ group.id }}/" class="result-card">
+                    <div class="rc-title">📚 {{ group.name }}</div>
+                    <div class="rc-sub">{{ group.description|truncatechars:60 }}</div>
+                    <span class="rc-tag">{{ group.subject }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-results">No groups found for "{{ query }}"</div>
+            {% endif %}
+        </div>
+
+        {% endif %}
+    </div>
+</body>
+
+</html>
